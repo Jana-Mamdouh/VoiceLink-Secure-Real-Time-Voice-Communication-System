@@ -1,0 +1,170 @@
+Silent Passive MITM, Live Active MITM, Hex Key & Keyless RSA-MITM on Windows (2026-12-05, Africa/Cairo)
+Command: python -X utf8 -m unittest -v
+Result: 30 tests passed in 16.475s (18 unit tests + 12 integration tests).
+
+PASS  Silent Passive MITM intercepted A <-> B voice notes and live PCM without
+      any consent checkbox on A or notification on B. Keyless authenticated
+      mode reported Confidentiality held (HMAC-SHA256 & RSA-3072-OAEP failed).
+      Compromised-PSK and Unauthenticated RSA modes played raw ciphertext noise
+      first, then switched live to clear recovered speech on Decrypt.
+PASS  Live Active MITM verified all three modes: Tamper Ciphertext flipped one
+      ciphertext byte and B rejected at HMAC-SHA256 without releasing audio;
+      Splice/Cut modified sender voice notes (50.0 s kept) and reversed live
+      PCM blocks continuously; Replace with Sender WAV substituted both notes
+      and live PCM blocks in real time.
+PASS  Endpoint key loaded from .key file displayed 64-character hex on screen
+      in Voice Studio; Receiver validated pasted 64-character hex directly
+      without a file and rejected invalid hex strings.
+PASS  Unauthenticated RSA mode enabled M to execute both Passive (Noise ->
+      Decrypt) and Active (Splice & Live) attacks with zero key loaded on M.
+PASS  WAV normalizer converted 8/16/24-bit PCM, 32-bit IEEE Float,
+      WAVE_FORMAT_EXTENSIBLE, stereo and 44.1/48 kHz WAVs to 16 kHz mono.
+
+A’s live microphone sharing on Windows (2026-12-03, Africa/Cairo)
+Command: python -X utf8 -m unittest -v
+Result: 26 tests passed.
+
+PASS  A enabled sharing in the Studio and authorized M with a separate
+      listener invite. B and M received the same PCM before A stopped.
+PASS  B displayed the sharing notice. Clearing the checkbox stopped the
+      copy to M during the turn, and B continued to receive A’s audio.
+PASS  A’s private turn and B’s outgoing turn reached only the intended
+      endpoint. M’s invite could not open a private voice record.
+
+Local Lab spoken demo on Windows (2026-12-02, Africa/Cairo)
+Command: python -X utf8 -m unittest -v
+Result: 25 tests passed.
+
+PASS  The demo recipient verified the bundled six-second fixture and the
+      simulated speaker received the original PCM byte for byte.
+PASS  An injected verification error was displayed and the speaker driver
+      stayed closed. The native Windows dialog displayed Play test speech.
+
+Live session CSV checks on Windows (2026-12-02, Africa/Cairo)
+Command: python -X utf8 -m unittest -v
+Result: 24 tests passed.
+
+PASS  The Connect endpoint dialog displayed port 4180 on Windows in both
+      roles. It accepted a manually typed port, used it for relay pairing,
+      and rejected blank and out-of-range values.
+PASS  A and B exported both directions from the Studio export menu after
+      live loopback playback. Each pair of rows shared a session and stream
+      ID and recorded the same PCM block count and audio duration. The
+      receiver reported the number of blocks written to the speaker.
+PASS  The sender report recorded 600 blocks and 60.0 seconds of audio
+      when the simulated input reached the one-minute capture limit.
+
+VoiceLink v3 live transport checks on Windows (2026-12-01, Africa/Cairo)
+Command: python -X utf8 -m unittest -v
+Result: 24 tests passed. The bidirectional live test passed five additional runs.
+
+PASS  A and B exchanged live PCM through a real loopback relay. Simulated
+      audio devices verified that the receiver wrote the exact source block
+      before the sender stopped, in both directions.
+PASS  The input worker stopped automatically after 60 seconds of PCM at
+      16 kHz and sent an end record for the same stream.
+PASS  On private Local Lab links, B discarded an altered synthetic live
+      record and verified the next authentic 3,200-byte PCM block.
+PASS  The relay monitor counted live records. The original WAV, receipt
+      and evidence-export tests still passed.
+
+Physical microphones, speakers and the three-laptop LAN run remain pending.
+
+Local Lab Active MITM check on Windows (2026-12-01, Africa/Cairo)
+Command: python -X utf8 -m unittest -v
+Result: 21 tests passed in 6.009s.
+
+PASS  The unchanged synthetic record opened successfully. M received it from A
+      on a private rehearsal link and forwarded different ciphertext to B.
+      The protected record fingerprints differed. B rejected the HMAC,
+      its receive state did not advance, and no audio or ACK was released.
+PASS  The desktop displayed the two fingerprints and exported both with the
+      rejection outcome. Both original 60-second exchanges still verified.
+
+VoiceLink v2 AES, RSA and HMAC checks on Windows (2026-12-01, Africa/Cairo)
+Command: python -X utf8 -m unittest -v
+Result: 21 tests passed in 6.248s.
+
+PASS  AES-256-GCM uses a fresh key per record and authenticates its header.
+PASS  RSA-3072-OAEP wraps each AES key for the recipient. The other
+      endpoint's RSA private key cannot unwrap it.
+PASS  An invalid HMAC stops processing before RSA unwrap. A mismatched
+      shared key also fails greeting authentication.
+PASS  Local TCP and the native Qt desktop exchanged distinct 60-second
+      WAVs both ways, recovered identical bytes and verified both ACKs.
+PASS  Voice Journey measured the three stages in both directions and
+      merged ten events from A, M and B. The controlled rejection
+      produced no playable clip or verified receipt.
+PASS  The 10-trial Windows benchmark produced 60 timing rows.
+      Reference WAV: 1,920,044 B. Protected record: 1,920,534 B.
+      Framed voice: 1,920,538 B. Framed ACK: 502 B.
+
+The physical three-laptop LAN run remains pending.
+
+Earlier VoiceLink v1 rubric review on Windows (2026-12-01, Africa/Cairo)
+Re-ran python -X utf8 -m unittest -v. All 18 tests passed in 5.118s.
+Physical acceptance, instructor confirmation of the active-case format,
+and the early submission receipt remain pending.
+
+VoiceLink Qt desktop checks on Windows (2026-11-30, Africa/Cairo)
+CPython 3.12.10, PySide6 Essentials 6.12.0
+Command: python -m unittest -v
+Result: 18 tests passed.
+
+PASS  Voice studio sent two different 60-second WAVs through the relay.
+      Both sides recovered the original bytes and verified delivery ACKs.
+PASS  Relay monitor showed two 1,920,190-byte voice frames and two
+      154-byte ACK frames. Independent A, M and B exports merged into
+      ten Voice Journey events.
+PASS  The receiver showed the rejected fixture without a playable note.
+      The sender observed no acknowledgement for the invalid record.
+PASS  Local lab completed both directions, rejected the wrong-key control,
+      and exported the role CSVs, merged timeline and summary in a ZIP.
+PASS  Recording and preview passed with simulated PortAudio input and output.
+PASS  All three views rendered on the Windows Qt backend. The compact
+      1,054 × 650 studio had no horizontal clipping in Voice Journey.
+
+Physical three-laptop LAN, human speech recording and playback: pending.
+
+Earlier Tkinter loopback checks on Windows (2026-11-30, Africa/Cairo)
+Command: python -m unittest -v
+
+test_empty_and_truncated_wav (test_voicelink.ProtocolTests.test_empty_and_truncated_wav) ... ok
+test_evidence_counts_only_matching_complete_journeys (test_voicelink.ProtocolTests.test_evidence_counts_only_matching_complete_journeys) ... ok
+test_fragmented_and_coalesced (test_voicelink.ProtocolTests.test_fragmented_and_coalesced) ... ok
+test_independent_encryption (test_voicelink.ProtocolTests.test_independent_encryption) ... ok
+test_inner_layer_integrity (test_voicelink.ProtocolTests.test_inner_layer_integrity) ... ok
+test_invalid_authentication (test_voicelink.ProtocolTests.test_invalid_authentication) ... ok
+test_invalid_session_and_direction (test_voicelink.ProtocolTests.test_invalid_session_and_direction) ... ok
+test_reject_size_and_partial (test_voicelink.ProtocolTests.test_reject_size_and_partial) ... ok
+test_relay_pairs_after_waiting_endpoint_disconnects (test_voicelink.ProtocolTests.test_relay_pairs_after_waiting_endpoint_disconnects) ... ok
+test_replay (test_voicelink.ProtocolTests.test_replay) ... ok
+test_three_stage_tcp (test_voicelink.ProtocolTests.test_three_stage_tcp) ... ok
+test_unknown_version (test_voicelink.ProtocolTests.test_unknown_version) ... ok
+test_wav_round_trip (test_voicelink.ProtocolTests.test_wav_round_trip) ... ok
+test_wrong_key (test_voicelink.ProtocolTests.test_wrong_key) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.145s
+
+OK
+
+Additional Windows loopback checks
+Date: 2026-11-30 (Africa/Cairo)
+Runtime: CPython 3.12.10, Tcl/Tk 8.6.15, PortAudio 19.7
+
+PASS  Relay reconnection and two-way TCP integration tests, repeated 25 times.
+PASS  Two Tkinter endpoints and relay CLI. Cancelled a waiting connection,
+      then paired B first and exchanged a 60-second synthetic WAV both ways.
+      Each receiver recovered the original bytes. Both senders verified ACKs.
+PASS  Controlled negative fixture. The control was acknowledged. The receiver
+      displayed the rejection, exposed no playable audio for the rejected
+      note, and returned no ACK during the three-second observation window.
+PASS  Voice Journey exported 10 events for two complete five-stage journeys.
+      Each direction had matching SHA-256 and a verified ACK.
+PASS  Default input and output device settings supported 16 kHz mono int16.
+PASS  Cost Lens ran 10 Windows trials and produced 60 rows. WAV: 1,920,044
+      bytes. Protected record: 1,920,186 bytes. TCP application frame:
+      1,920,190 bytes including the four-byte length prefix.
+
+Physical three-laptop LAN, human speech recording, and playback: pending.
